@@ -1,0 +1,108 @@
+.explore-menu{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #333;
+}
+
+/* TITLE */
+.explore-menu h1{
+    font-size: clamp(20px, 2vw, 32px);
+    font-weight: 400;
+}
+
+/* DESCRIPTION */
+.explore-menu .word{
+    max-width: 60%;
+    font-size: 14px;
+}
+
+/* LIST */
+.explore-menu-list{
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 12px 4px;
+    scroll-behavior: smooth;
+}
+
+.explore-menu-list::-webkit-scrollbar{
+    display: none;
+}
+
+/* ITEM */
+.explore-menu-list-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* IMAGE */
+.explore-menu-list-item img{
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.3s ease, border 0.3s ease;
+}
+
+/* TEXT */
+.explore-menu-list-item p{
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333cb;
+    text-align: center;
+}
+
+/* ACTIVE STATE */
+.explore-menu-list-item img.active{
+    border: 3px solid #ff5722;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* DIVIDER */
+hr{
+    width: 100%;
+    border: 0.5px solid #555;
+    margin: 12px 0;
+}
+
+/* -------- TABLET -------- */
+@media (max-width: 900px){
+    .explore-menu .word{
+        max-width: 80%;
+    }
+
+    .explore-menu-list-item img{
+        width: 84px;
+        height: 84px;
+    }
+}
+
+/* -------- MOBILE -------- */
+@media (max-width: 750px){
+    .explore-menu{
+        gap: 16px;
+    }
+
+    .explore-menu .word{
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    .explore-menu-list{
+        gap: 16px;
+    }
+
+    .explore-menu-list-item img{
+        width: 72px;
+        height: 72px;
+    }
+
+    .explore-menu-list-item p{
+        font-size: 13px;
+    }
+}

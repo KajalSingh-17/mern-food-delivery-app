@@ -1,0 +1,138 @@
+.food-item{
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px #00000015;
+    animation: fadeIn 0.5s ease-in-out;
+    transition: transform 0.3s ease-in-out;
+    background: #fff;
+}
+
+/* hover only on devices that support it */
+@media (hover: hover) {
+  .food-item:hover{
+      transform: translateY(-5px);
+      box-shadow: 0px 0px 15px #00000030;
+  }
+}
+
+.food-item-image{
+    width: 100%;
+    border-radius: 15px 15px 0 0;
+}
+
+/* INFO */
+.food-item-info{
+    padding: 14px;
+}
+
+/* TITLE + RATING */
+.food-item-rating{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.food-item-rating p{
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: 500;
+}
+
+.food-item-rating img{
+    width: 60px;
+}
+
+/* DESCRIPTION */
+.food-item-desc{
+    font-size: 13px;
+    color: #555;
+}
+
+/* PRICE */
+.food-item-price{
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 400;
+    margin-top: 8px;
+    color: tomato;
+}
+
+/* IMAGE CONTAINER */
+.food-item-img-container{
+    position: relative;
+}
+
+/* ADD BUTTON */
+.food-item-img-container .add{
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    width: 32px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+}
+
+.food-item-img-container .add:hover{
+    transform: scale(1.1);
+}
+
+/* COUNTER */
+.food-item-count{
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 50px;
+
+    opacity: 0;
+    transform: translateY(10px) scale(0.85);
+    pointer-events: none;
+
+    transition: all 0.3s ease-in-out;
+}
+
+.food-item-count.active{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.food-item-count img{
+    width: 26px;
+    cursor: pointer;
+}
+
+/* -------- TABLET -------- */
+@media (max-width: 900px){
+    .food-item-rating img{
+        width: 55px;
+    }
+
+    .food-item-img-container .add{
+        width: 30px;
+    }
+}
+
+/* -------- MOBILE -------- */
+@media (max-width: 750px){
+    .food-item-info{
+        padding: 12px;
+    }
+
+    .food-item-rating img{
+        width: 50px;
+    }
+
+    .food-item-img-container .add{
+        width: 28px;
+    }
+
+    .food-item-count img{
+        width: 24px;
+    }
+}
