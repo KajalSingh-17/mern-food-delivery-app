@@ -2,36 +2,45 @@ import foodModel from "../models/foodModel.js";
 import fs from 'fs'
 
 
-const addFood = async(req , res)=>{
+const addFood = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Image is required",
+      });
+    }
+
     let image_filename = req.file.filename;
 
-try{
-    
- const { name, description, price, category } = req.body;
-
+    const { name, description, price, category } = req.body;
 
     const food = new foodModel({
       name,
       description,
       price,
       category,
-      image : image_filename
+      image: image_filename,
     });
 
     await food.save();
 
-    res.json({ success: true, message: "Food Added" });
-    console.log(food)
-}
+    console.log(food);
 
-catch(error){
-console.log(error)
-res.json({
-    success:false ,
-    message : " Error"
-})
-}
-}
+    return res.json({
+      success: true,
+      message: "Food Added",
+    });
+
+  } catch (error) {
+    console.log("ADD FOOD ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 const listFood = async ( req , res ) =>{
 try{

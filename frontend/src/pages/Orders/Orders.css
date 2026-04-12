@@ -1,0 +1,15 @@
+.status {
+  font-weight: bold;
+}
+
+.status.Food\ Processing {
+  color: orange;
+}
+
+.status.Out\ for\ Delivery {
+  color: blue;
+}
+
+.status.Delivered {
+  color: green;
+}

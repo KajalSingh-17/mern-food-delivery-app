@@ -4,14 +4,14 @@ import { assets } from '../../assets/assets'
 import { StoreContext } from '../../context/StoreContext'
 
 const FoodItem = ({ id, price, name, description, image }) => {
-  const { addCart, removeCart, cartItem } = useContext(StoreContext)
+  const { addCart, removeCart, cartItem , url } = useContext(StoreContext)
 
   const count = cartItem[id] || 0
 
   return (
     <div className='food-item'>
       <div className="food-item-img-container">
-        <img className='food-item-image' src={image} alt={name} />
+        <img className='food-item-image' src={`${url}/images/${image}`} alt={name} />
 
         {/* + button */}
         {count === 0 && (

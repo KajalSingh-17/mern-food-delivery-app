@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 const Cart = () => {
   const navigate = useNavigate();
 
-  const { removeCart, cartItem, food_list, getTotalCartAmount } =
+  const { removeCart, cartItem, food_list, getTotalCartAmount ,url} =
     useContext(StoreContext);
 
   return (
@@ -15,7 +15,7 @@ const Cart = () => {
         <div className="cart-items">
           <div className="cart-items-title">
             <p>Items</p>
-            <p>Title</p>
+            <p>Image</p>
             <p>Price</p>
             <p>Quantity</p>
             <p>Total</p>
@@ -31,7 +31,7 @@ const Cart = () => {
                     <p>{item.name}</p>
 
                     <p>
-                      <img src={item.image} alt={item.name} />
+                      <img src={`${url}/images/${item.image}`} alt={item.name} />
                     </p>
                     <p>${item.price}</p>
                     <p>{cartItem[item._id]}</p>

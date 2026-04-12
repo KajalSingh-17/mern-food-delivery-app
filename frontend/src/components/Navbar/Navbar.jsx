@@ -6,9 +6,10 @@ import { assets } from "../../assets/assets";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import { StoreContext } from "../../context/StoreContext";
-
+import { useNavigate } from "react-router-dom";
 const Navbar = ({ setShowLogin }) => {
   const [menu, setMenu] = useState("home");
+  const navigate = useNavigate();
 
   const { getTotalCartAmount ,token , setToken,user} = useContext(StoreContext);
 
@@ -16,7 +17,7 @@ const Navbar = ({ setShowLogin }) => {
   const logout = () => {
   localStorage.removeItem("token");
   setToken("");
-
+ navigate('/')
   toast('Logged out successfully!', {
 position: "top-right",
 autoClose: 5000,
@@ -50,15 +51,9 @@ theme: "dark",
         >
           menu
         </a>
+        
         <a
-          href="#mobile-app"
-          className={menu === "mobile-app" ? "active" : ""}
-          onClick={() => setMenu("mobile-app")}
-        >
-          mobile-app
-        </a>
-        <a
-          href="#footer"
+          href="#footer"  
           className={menu === "contact us" ? "active" : ""}
           onClick={() => setMenu("contact us")}
         >

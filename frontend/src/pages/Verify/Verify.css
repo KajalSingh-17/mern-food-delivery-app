@@ -1,0 +1,56 @@
+.verify {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f8;
+}
+
+.verify-container {
+  background: #ffffff;
+  padding: 40px 60px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+}
+
+.icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.success-icon {
+  color: #28a745;
+}
+
+.fail-icon {
+  color: #dc3545;
+}
+
+.success {
+  color: #28a745;
+  margin-bottom: 10px;
+}
+
+.fail {
+  color: #dc3545;
+  margin-bottom: 10px;
+}
+
+.verify-container p {
+  color: #555;
+  margin: 8px 0;
+}
+
+.order-id {
+  font-size: 14px;
+  color: #888;
+}
+
+.redirect-text {
+  font-size: 13px;
+  margin-top: 15px;
+  color: #999;
+}

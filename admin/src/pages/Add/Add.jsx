@@ -11,7 +11,7 @@ const Add = ({url}) => {
     name: "",
     desc: "",
     price: "",
-    category: "salad",
+    category: "Salad",
   });
 
 
@@ -61,7 +61,7 @@ const Add = ({url}) => {
           theme: "dark",
         });
       } else {
-        toast.error(response.data.message || "Something went wrong!", {
+        toast.error(response.data.message|| "Something went wrong!", {
           position: "top-right",
           autoClose: 5000,
           theme: "dark",
@@ -69,13 +69,17 @@ const Add = ({url}) => {
         console.log(`${response.data.message}backend issue`);
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || "Server or network error!", {
-        position: "top-right",
-        autoClose: 5000,
-        theme: "dark",
-      });
-      console.log(`${err.response.data.message}axios failed`);
+  console.log("ERROR:", err);
+
+  toast.error(
+    err.response?.data?.message || err.message || "Server error",
+    {
+      position: "top-right",
+      autoClose: 5000,
+      theme: "dark",
     }
+  );
+}
   };
 
   return (
